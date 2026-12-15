@@ -1,0 +1,25 @@
+services:
+  orchestrator:
+    image: node:20-bookworm-slim
+    working_dir: /app
+    command: ["node", "services/orchestrator.mjs"]
+    ports: ["18410:18410"]
+    env_file: [.env]
+    init: true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:18410/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    volumes:
+      - ./:/app:ro
+      - rd-data:/var/lib/rd-ai-workbench
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    restart: unless-stopped
+volumes:
+  rd-data:

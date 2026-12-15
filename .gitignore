@@ -1,0 +1,16 @@
+node_modules/
+/lib/
+/.artifacts/
+*.tgz
+.env
+.env.*
+*.env
+!config.example.env
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+.dsh/
+personal-workbench.json
+task-images/
+docs/feishu-live-validation.md

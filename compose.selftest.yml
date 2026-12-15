@@ -1,0 +1,23 @@
+services:
+  backend:
+    image: node:22.15.0-bookworm-slim
+    working_dir: /app
+    command: ["node", "services/orchestrator.mjs"]
+    init: true
+    restart: unless-stopped
+    volumes:
+      - .:/app:ro
+      - data:/var/lib/rd
+    environment:
+      RD_DATA_FILE: /var/lib/rd/tasks.json
+    ports:
+      - "${SELFTEST_PORT:?selftest port required}:18410"
+    networks:
+      - default
+      - base
+volumes:
+  data: {}
+networks:
+  base:
+    external: true
+    name: ${SELFTEST_BASE_NETWORK:?base network required}

@@ -1,0 +1,6 @@
+{
+  "id": "rd-ai-workbench",
+  "version": "0.5.55",
+  "title": "个人研发工作台",
+  "entry": "./lib/client.js"
+}

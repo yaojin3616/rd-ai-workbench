@@ -1,0 +1,5 @@
+- insert:
+    - id: rd-ai-workbench
+      name: '@dataelem/rd-ai-workbench'
+      config:
+        root: !!js dshHomePath('rd-ai-workbench')
